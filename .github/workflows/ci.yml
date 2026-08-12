@@ -1,0 +1,27 @@
+name: Docker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t demo-app .
+
+      - name: Run container
+        run: |
+          docker run -d -p 3000:3000 --name demo-app demo-app
+          sleep 3
+          curl http://localhost:3000
+
+      - name: Stop container
+        run: docker stop demo-app
